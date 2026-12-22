@@ -37,6 +37,11 @@ eq('rossz jelszo',X.login('Avraham','nemjo1'),'Nem jó a név vagy a jelszó.');
 A.gl(58,'nem'); A.tr(66,'Jehuda'); eq('var a feltoltesre',A.out(),2); A.sync(); eq('feltoltve',[A.out(),A.stat()[:9]],[0,'Feltöltve'])
 eq('a tablazatban',[[r['n'],r['rows']] for r in G('rows')],[['Taanit',1],['Szabályok',1]] if G('rows')[0]['n']=='Taanit' else [['Szabályok',1],['Taanit',1]])
 B=Dev('tablet',w=800,h=1180); eq('tablet belep, heberul irt nevvel',B.login('אברהם','titok1'),True); B.g.wait_for_timeout(700); eq('tableten minden megvan',[B.hu(58),B.e("Page.tr(Page.am['2a'].w[66]).t"),B.out()],['nem','Jehuda',0]); B.g.screenshot(path='/tmp/s2.png')
+for _ in range(40):
+    k=B.e("caches.open('mg-pics-1').then(c=>c.keys()).then(k=>k.length)")
+    if k==59: break
+    B.g.wait_for_timeout(500)
+eq('elso latogatas utan mind az 59 Vilna-lap megvan',k,59)
 # --- helper ---
 A.cl('#stat'); A.cl('[data-tab=who]'); A.g.fill('#adduser [name=name]','Móse'); A.g.fill('#adduser [name=pw]','12345'); A.g.click('#adduser button'); A.g.wait_for_timeout(400); eq('rovid jelszo',A.g.inner_text('#toast'),'A jelszó legalább 6 jel legyen.'); A.g.fill('#adduser [name=name]','Móse'); A.g.fill('#adduser [name=pw]','mose123'); A.g.click('#adduser button'); A.g.wait_for_timeout(500); eq('segito felveve',A.e("Object.keys(Store.users)"),['avraham','mose']); A.g.screenshot(path='/tmp/s3.png'); A.cl('#panel [data-act=shut]')
 M=Dev('mose'); eq('Mose belep',M.login('mose','mose123'),True); M.g.wait_for_timeout(600); eq('Mose latja a kesz munkat',[M.hu(58),M.e("Store.me"),M.e("document.querySelector('#as').hidden")],['nem','mose',True])

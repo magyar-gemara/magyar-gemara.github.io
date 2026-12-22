@@ -544,7 +544,7 @@
   let pics = null;
   async function keepPics() {
     const c = await caches.open('mg-pics-1'), have = new Set((await c.keys()).map((r) => r.url)); pics = 0;
-    for (const aid of Page.order) { const u = new URL(Vilna.src(aid), location.href).href; if (!have.has(u)) { try { await fetch(u); } catch (e) { return; } } pics++; if (pics % 10 === 0 && V.tab === 'save' && !$('panel').hidden) panel(); }
+    for (const aid of Page.order) { const u = new URL(Vilna.src(aid), location.href).href; if (!have.has(u)) { try { const r = await fetch(u); if (!r.ok) return; await c.put(u, r); } catch (e) { return; } }   // put here too: on the very first visit the worker is not in charge yet pics++; if (pics % 10 === 0 && V.tab === 'save' && !$('panel').hidden) panel(); }
   }
 
   // a new version of the app was downloaded: say so, and change only when he wants it
