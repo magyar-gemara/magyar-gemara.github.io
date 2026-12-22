@@ -3,6 +3,8 @@
 import sys,os,shutil,hashlib,re,json
 R=os.path.abspath(sys.argv[1]); os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 assert os.path.isdir(R+'/.git')
+import subprocess
+for f in ['app/sw.js']+['app/js/'+x for x in os.listdir('app/js')]: subprocess.run(['node','--check',f],check=True)   # never release a file that cannot run
 for x in os.listdir(R):
     if x!='.git': p=os.path.join(R,x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
 for x in os.listdir('app'):
