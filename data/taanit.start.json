@@ -1,0 +1,91 @@
+{
+"bavli/taanit/2a": {
+"g.1": "mikortól",
+"g.2": "említik",
+"g.3": "az eső hatalmát",
+"j.4": 1,
+"n.m1": {
+"a": 4,
+"x": "A Mishna kérdezi, hogy mikortól kezdjük mondani az esőt kérő imát a Smone Eszré imában.",
+"s": 1
+},
+"g.7": "mondja",
+"g.8": "az ünnep első napjától",
+"j.9": 1,
+"j.10": 1,
+"j.11": 1,
+"j.12": 1,
+"n.m2": {
+"a": 12,
+"x": "Rabbi Eliezer véleménye, hogy a Sátoros ünnep első napjától.",
+"s": 1
+},
+"g.15": "mondja",
+"g.16": "az ünnep utolsó napjától",
+"j.17": 1,
+"j.18": 1,
+"j.19": 1,
+"j.20": 1,
+"n.m3": {
+"a": 20,
+"x": "Rabbi Jehosua véleménye, hogy Smini Acerettől – a Sátoros ünnep utolsó napjától.",
+"s": 1
+},
+"g.21": "mondta",
+"g.22": "neki",
+"g.25": "az eső nem más, mint",
+"j.26": 1,
+"j.27": 1,
+"j.28": 1,
+"g.29": "átok jele",
+"j.30": 1,
+"g.31": "az ünnepkor",
+"g.32": "miért említse",
+"j.33": 1,
+"j.34": 1,
+"n.m4": {
+"a": 34,
+"x": "Rabbi Jehosua megkérdezte: mivel az eső rossz jel – átok – az ünnep alatt, miért említse az ember?",
+"s": 1
+},
+"g.35": "mondta",
+"g.36": "neki",
+"g.39": "én se",
+"j.40": 1,
+"j.41": 1,
+"g.42": "mondtam",
+"g.43": "hogy kérje",
+"g.44": "hanem csak",
+"g.45": "említse, hogy",
+"g.46": "fújatja a szelet",
+"j.47": 1,
+"g.48": "és hozza az esőt",
+"j.49": 1,
+"g.50": "az idejében",
+"n.m5": {
+"a": 50,
+"x": "Rabbi Eliezer válaszolta neki: én sem mondtam, hogy kérjenek – a parnasza (megélhetés) kérő részben –, hanem csak hogy említsék meg, hogy az Örökkévaló fújatja a szelet és hozza az esőt a megfelelő időben.",
+"s": 1
+},
+"g.51": "mondta",
+"g.52": "neki",
+"g.53": "ha így van",
+"j.54": 1,
+"g.55": "akkor mindig említse",
+"j.56": 1,
+"j.57": 1,
+"n.m6": {
+"a": 57,
+"x": "Rabbi Jehosua válaszolta neki: ha így van, ahogy mondod – hogy csak említeni kell, hogy Ő fújatja a szelet és hozza az esőt –, akkor kelljen mindig mondani.",
+"s": 1
+}
+},
+"rules": {
+"q.sva": {
+"x": "Svá pontos (dágesos) betű alatt: הַגְּשָׁמִים hágesomim vagy hágsomim? הַבְּרָכָה háberocho vagy hábrocho?"
+},
+"q.ve": {
+"x": "Szó végi cere + jod: לִפְנֵי lifné, בְּנֵי bené – mindenhol é legyen?"
+}
+}
+}

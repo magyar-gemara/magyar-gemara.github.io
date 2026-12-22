@@ -1,0 +1,11 @@
+const T=require('../app/js/translit.js'),fs=require('fs');
+const D=JSON.parse(fs.readFileSync('data/taanit.json')),N=JSON.parse(fs.readFileSync('data/names.json'));
+const base=JSON.parse(fs.readFileSync('data/rules.json')).t;
+const tr=w=>base[w]??T.auto(w,N).t;
+const exp='meéjmoszáj mázkirin gevurosz gesomim rabbi Eliezer omer mijom tov horison sel chág rabbi Jehosua omer mijom tov hoácháron sel chág omár lo rabbi Jehosua hoil veéjn hágesomim elo szimán kelolo bechog lomo hu mázkir omár lo rabbi Eliezer áf áni lo omárti lisol elo leházkir másiv horuach umorid hágesem beonoszo omár lo im ken leolom jehe mázkir'.split(' ');
+const w=D.amudim[0].w.slice(1,58); let bad=0; w.forEach((x,i)=>{if(tr(x)!==exp[i]){bad++;console.log('ELTER',x,tr(x),exp[i])}});
+console.log('elso misna:',w.length-bad,'/',w.length);
+const all=D.amudim.flatMap(a=>a.w),q=all.filter(x=>!(x in base)&&T.auto(x,N).q.length); console.log('szo',all.length,'ketes',q.length,'kulonbozo',new Set(q).size);
+console.log(all.slice(58,150).map(tr).join(' '));
+console.log([...new Set(all.filter(x=>x in N))].slice(0,150).map(tr).join(' '));
+console.log([...new Set(all.filter(x=>/['"]/.test(x)))].map(x=>x+'='+tr(x)).join(' '));
