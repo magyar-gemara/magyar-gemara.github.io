@@ -90,7 +90,7 @@
     const n = (owner() ? groups().length : 0) + talks().filter((x) => x.last.u !== Store.me && !x.last.v.del).length + news().length; $('bmenu').innerHTML = ic('menu') + (n ? `<span id="cnt">${n}</span>` : '');
     document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === V.view));
     const as = $('as'); if (Sync.on) { as.hidden = !inst || instNo; if (!as.hidden) as.innerHTML = `<span>${esc(t('instq'))}</span><button type="button" data-act="install">${esc(t('insty'))}</button><button type="button" data-act="instno">${esc(t('later'))}</button>`; return; }
-    as.hidden = owner(); if (!owner()) as.innerHTML = `<span>${esc(t('ashelper', { n: uname(Store.me) }))}</span><button type="button" data-act="toowner">${esc(t('back'))}</button>`;
+    as.hidden = owner() && !(window.claude && window.claude.use); if (owner()) { if (!as.hidden) as.innerHTML = `<span>${esc(t('moved'))}</span><button type="button" data-act="backup">${esc(t('backup'))}</button>`; } else as.innerHTML = `<span>${esc(t('ashelper', { n: uname(Store.me) }))}</span><button type="button" data-act="toowner">${esc(t('back'))}</button>`;
   }
   function words() {
     const he = I18n.lang === 1; document.documentElement.lang = he ? 'he' : 'hu'; document.body.dir = he ? 'rtl' : 'ltr'; $('vt').dir = document.body.dir; document.title = t('title');
@@ -560,7 +560,7 @@
     try {
       const get = (f) => fetch('data/' + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
       const fonts = Promise.all(['20px "Cardo He"', '13px "DV"', 'italic 13px "DV"', '700 13px "DV"'].map((f) => document.fonts.load(f, f.includes('Cardo') ? 'אבּ' : 'aá').catch(() => {})));
-      const conf = await get('server.json').catch(() => ({})); Sync.on = !!conf.url; words0(); await single();
+      const conf = await fetch('data/server.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})); Sync.on = !!conf.url; words0(); await single();
       const [text, rules, start, vil] = await Promise.all([get('taanit.json'), get('rules.json'), get('taanit.start.json'), get('taanit.vilna.json'), Store.load(), fonts]);
       Store.seed = start; Page.init(text, rules); Sync.start(conf); Sync.listen((w, x) => { if (w === 'data') arrived(x); if (w === 'state') stat(); if (w === 'users') { head(); if (!$('panel').hidden && V.tab === 'who' && !$('panel').contains(document.activeElement)) panel(); } if (w === 'login') login(x); }); Vilna.init($('vil'), vil);
       if (!Sync.on && !Object.keys(Store.users).some((u) => u !== Store.OWNER)) Store.meta('users', { ...Store.users, proba: { n: 'Próba segítő' } });
